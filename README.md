@@ -1,5 +1,11 @@
 # HarmonyOS 天气查询应用
 
+[简体中文](README.md) | [English](README.en.md)
+
+![HarmonyOS](https://img.shields.io/badge/HarmonyOS-API%207-0A59F7)
+![Java](https://img.shields.io/badge/Language-Java-orange)
+![Gradle](https://img.shields.io/badge/Gradle-7.3-02303A?logo=gradle)
+
 使用 Java 编写的 HarmonyOS API 7 天气课程项目，通过聚合数据接口查询城市天气和生活指数，包含城市搜索、天气详情与天气类型展示页面。
 
 ## 功能与技术
@@ -9,7 +15,7 @@
 - 生活指数查询，如空调、过敏、带伞和洗车建议。
 - 本地 JSON 资源与天气类型列表。
 
-项目采用 Java、Ability / AbilitySlice、XML 布局与 Gradle；使用 Gson、json-lib 和 Glide 等依赖。它属于旧版 Java 工程，当前源码未实现定位服务，也没有可据以承诺“7 天天气预报”的实现说明。
+项目采用 Java、Ability / AbilitySlice、XML 布局与 Gradle；使用 Gson、json-lib 和 Glide 等依赖。天气查询以城市名称为输入，返回内容取决于聚合数据接口。
 
 ## 环境
 
@@ -22,7 +28,7 @@
 ## 启动
 
 1. 在 DevEco Studio 中打开仓库根目录，配置 SDK 并同步 Gradle。
-2. 复制 `entry/src/main/resources/rawfile/weather.properties.example` 为同目录的 `weather.local.properties`。
+2. 复制 [`weather.properties.example`](entry/src/main/resources/rawfile/weather.properties.example) 为同目录的 `weather.local.properties`。
 3. 在复制文件中设置 `JUHE_API_KEY=你的聚合数据密钥`，确认账号有天气查询和生活指数接口权限。
 4. 配置兼容设备或模拟器、调试签名，然后运行 `entry` 模块。
 
@@ -47,5 +53,11 @@ gradle/wrapper/              Gradle 启动配置
 ## 验证与维护
 
 在配套 IDE 中构建，并验证城市搜索、生活指数、无密钥和接口错误等场景。当前没有完成设备运行回归，外部天气接口也未在整理过程中调用。
+
+## 项目范围
+
+当前版本使用手动选择城市的查询方式，未实现定位。预报天数需以实际接口响应及页面展示为准。源码属于旧版 HarmonyOS Java 课程工程，运行条件和验证范围见上文。
+
+## 许可证
 
 仓库尚未指定许可证；第三方依赖沿用各自许可证。
