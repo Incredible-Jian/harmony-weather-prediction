@@ -12,3 +12,12 @@
 /.clangd
 /.clang-format
 /.clang-tidy
+
+# Local API credentials and module build output
+entry/src/main/resources/rawfile/weather.local.properties
+**/build/
+*.log
+*.p12
+*.p7b
+*.jks
+*.keystore

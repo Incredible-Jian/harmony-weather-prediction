@@ -23,9 +23,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.example.finalwork.slice.SearchAbilitySlice.API_KEY;
+import com.example.finalwork.utils.WeatherConfig;
 
 public class HealthAbilitySlice extends AbilitySlice implements Component.ClickedListener {
+    private String apiKey;
     Text feelTv,titleTv;
     Text desTv;
     Button btn1;
@@ -36,6 +37,11 @@ public class HealthAbilitySlice extends AbilitySlice implements Component.Clicke
     public void onStart(Intent intent) {
         super.onStart(intent);
         super.setUIContent(ResourceTable.Layout_ability_health);
+        apiKey = WeatherConfig.getApiKey(this);
+        if (apiKey.isEmpty()) {
+            new ToastDialog(this).setText("请配置 weather.local.properties 中的 JUHE_API_KEY").show();
+            return;
+        }
         String city = intent.getStringParam("city");
         String url = queryHealth(city);
         String counttype = intent.getStringParam("life");
@@ -157,7 +163,7 @@ public class HealthAbilitySlice extends AbilitySlice implements Component.Clicke
     private String queryHealth(String city) {
         Map<String,Object> params = new HashMap<>();
         params.put("city",city);
-        params.put("key",API_KEY);
+        params.put("key",apiKey);
         String queryParams = urlencode(params);
         return  queryParams;
     }

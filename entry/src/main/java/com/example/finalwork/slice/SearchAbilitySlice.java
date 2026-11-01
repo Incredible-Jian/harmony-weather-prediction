@@ -1,6 +1,7 @@
 package com.example.finalwork.slice;
 
 import com.example.finalwork.ResourceTable;
+import com.example.finalwork.utils.WeatherConfig;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import ohos.aafwk.ability.AbilitySlice;
@@ -23,7 +24,7 @@ import java.util.*;
 
 public class SearchAbilitySlice extends AbilitySlice implements Component.ClickedListener {
     public static String API_URL = "http://apis.juhe.cn/simpleWeather/query";
-    public static String API_KEY = "cf5f5a35e112f32480eeefe4fc1fa896";
+    private String apiKey;
     HiLogLabel label = new HiLogLabel(HiLog.INFO,12,"lsh");
     TextField cityTf;
     Button searchBtn,btn1,btn2,btn3,btn4,btn5,btn6,btn7,btn8,btn9,btn10;
@@ -31,6 +32,11 @@ public class SearchAbilitySlice extends AbilitySlice implements Component.Clicke
     public void onStart(Intent intent) {
         super.onStart(intent);
         super.setUIContent(ResourceTable.Layout_ability_search);
+        apiKey = WeatherConfig.getApiKey(this);
+        if (apiKey.isEmpty()) {
+            new ToastDialog(this).setText("请配置 weather.local.properties 中的 JUHE_API_KEY").show();
+            return;
+        }
         initView();
         String city = intent.getStringParam("city");
         btn1.setText(city);
@@ -191,7 +197,7 @@ public class SearchAbilitySlice extends AbilitySlice implements Component.Clicke
     private String queryWeather(String city) {
         Map<String,Object> params = new HashMap<>();
         params.put("city",city);
-        params.put("key",API_KEY);
+        params.put("key",apiKey);
         String queryParams = urlencode(params);
        return  queryParams;
     }
